@@ -850,6 +850,21 @@
       border-top:1px solid rgba(232,185,62,.35);color:#f5cd5e;font-weight:700;letter-spacing:.12em}
     @media (max-width:480px){.summary-row{flex-direction:column;gap:0}.summary-row .sv{text-align:left}}
 
+
+    /* zodiac */
+    .zodiac-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .zodiac-sub{background:var(--surface-soft);border:1.5px solid var(--border-soft);
+      border-radius:18px;padding:18px}
+    .zodiac-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .zodiac-kind{color:var(--muted);font-weight:700}
+    .zodiac-name{color:var(--gold-light);font-size:1.45rem;font-weight:800;line-height:1.5;text-align:right}
+    .zodiac-meta{color:var(--dim);text-align:right;margin-top:2px}
+    .zodiac-desc{color:var(--muted);margin:12px 0 0;line-height:1.8}
+    .zodiac-lucky{margin-top:12px;color:var(--text)}
+    .zodiac-note{color:var(--dim);font-size:.92rem;line-height:1.75;margin-top:14px}
+    @media (max-width:560px){.zodiac-head{flex-direction:column;gap:2px}
+      .zodiac-name,.zodiac-meta{text-align:left}}
+
     /* disclaimer + footer */
     .disclaimer-box{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:16px;
       padding:16px 18px;margin-top:18px;color:var(--text);line-height:1.75}
@@ -869,7 +884,9 @@
       header.app-header,.card,.stat-box,.info-box,.m-cell,.j-stage,.family-item,.summary-card{
         background:#ffffff !important;color:#111111 !important;border-color:#c9971c !important;box-shadow:none !important}
       .brand h1,.card-title h2,.summary-card h3{color:#0b1e3a !important}
-      .brand p,.privacy-note,.subtitle,.summary-card .card-sub,.summary-row .sk{color:#4a5a75 !important}
+      .brand p,.privacy-note,.subtitle,.summary-card .card-sub,.summary-row .sk,.zodiac-kind,.zodiac-meta,.zodiac-desc,.zodiac-note{color:#4a5a75 !important}
+      .zodiac-sub{background:#ffffff !important;border-color:#c9971c !important}
+      .zodiac-name{color:#0b1e3a !important}
       .summary-row{border-bottom:1px solid #e6ecf6}
       .summary-row .sv{color:#0b1e3a !important}
       .summary-card .card-foot{color:#c9971c !important;border-top:1px solid #e6ecf6}
@@ -1022,6 +1039,7 @@
       <div class="menu-grid">
         <a class="menu-btn" href="#summaryStrip"><span>✨ အကျဉ်းချုပ် ရလဒ်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-age-summary"><span>🎂 အသက် အတိအကျ + အကျဉ်းချုပ် ကတ်</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-zodiac"><span>✨ ရာသီခွင်များ</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-mmdate"><span>📅 မြန်မာပြက္ခဒိန်ရက်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-daily"><span>🔮 ယနေ့ကံနှင့် ရက်ကောင်း စစ်ဆေးစက်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-today"><span>🌅 ဒီနေ့ကံ</span><span class="go" aria-hidden="true">›</span></a>
@@ -1060,6 +1078,14 @@
       </div>
     </section>
 
+
+
+    <section class="card" id="sec-zodiac">
+      <div class="card-title"><h2>✨ ရာသီခွင်များ</h2><span class="pill pill-gold" id="zodiacBadge">—</span></div>
+      <div id="zodiacBox" aria-live="polite"></div>
+      <p class="zodiac-note">မှတ်ချက် — အနောက်တိုင်း ရာသီခွင်က Tropical (အပူပိုင်းရပ်ဝန်း) စနစ်ဖြစ်ပြီး ရက်အပိုင်းအခြားက ခန့်မှန်းဖြစ်ပါတယ်။ နှစ်တစ်နှစ်နဲ့တစ်နှစ် တစ်ရက်ခန့် ကွာနိုင်ပြီး ရာသီခွင် ပြောင်းတဲ့ရက်နဲ့ နီးရင် မွေးချိန်နဲ့ မွေးရာနေရာအလိုက် ကွာခြားနိုင်ပါတယ်။ တရုတ် ရာသီခွင်ကိုတော့ တရုတ်နှစ်သစ်ကူးရက်အတိုင်း တွက်ထားပါတယ်။ ဒီအပိုင်းက ရိုးရာအယူအဆတွေကို အခြေခံပြီး ဖျော်ဖြေရေးနဲ့ လေ့လာရေးအတွက်သာ ဖြစ်ပါတယ်။</p>
+      <div class="copy-row"><button class="btn" type="button" onclick="copyResultV6('zodiacBox','ရာသီခွင်များ')">📋 ရလဒ် ကူးယူရန်</button></div>
+    </section>
 
     <div class="grid-2">
       <section class="card" id="sec-mmdate"><div class="card-title"><h2>📅 မြန်မာပြက္ခဒိန်ရက်</h2><span class="pill pill-gold" id="mmDateBadge">—</span></div><div class="info-box" id="mmDateBox"></div></section>
@@ -3496,6 +3522,129 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         .observe(stripEl,{childList:true});
     }
     refreshAgeSummaryV6();
+  </script>
+
+
+  <script>
+    /* ===== Zodiac: Western (tropical) + Chinese (CNY boundary) ===== */
+    (function(){
+      var MONTHS_MM=["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"];
+      var WESTERN=[
+        {mm:"မိဿ",en:"Aries",sym:"♈",emoji:"🐏",el:"မီးဓာတ်",sm:3,sd:21,em:4,ed:19,colour:"အနီရောင်",day:"အင်္ဂါနေ့",desc:"စွမ်းအင်ပြည့်ဝပြီး အလုပ်တစ်ခုကို စိတ်အားထက်သန်စွာ စတင်တတ်သူလို့ ရိုးရာအရ ဆိုကြပါတယ်။ ရဲရင့်ပြီး ဦးဆောင်လိုစိတ် ရှိပေမယ့် စိတ်မြန်တတ်တာကြောင့် ဆုံးဖြတ်ချက်မချခင် ခဏစဉ်းစားသင့်ပါတယ်။"},
+        {mm:"ပြိဿ",en:"Taurus",sym:"♉",emoji:"🐂",el:"မြေဓာတ်",sm:4,sd:20,em:5,ed:20,colour:"အစိမ်းရောင်",day:"သောကြာနေ့",desc:"တည်ငြိမ်ပြီး စိတ်ရှည်ကာ လက်တွေ့ကျတဲ့ အလုပ်တွေမှာ အားကိုးရသူလို့ ဆိုကြပါတယ်။ အရသာရှိတာနဲ့ သက်သောင့်သက်သာ ရှိတာကို နှစ်သက်ပြီး ခေါင်းမာတတ်တာကတော့ သတိထားစရာပါ။"},
+        {mm:"မေထုန်",en:"Gemini",sym:"♊",emoji:"👯",el:"လေဓာတ်",sm:5,sd:21,em:6,ed:20,colour:"အဝါရောင်",day:"ဗုဒ္ဓဟူးနေ့",desc:"စူးစမ်းလိုစိတ်များပြီး စကားပြောကောင်းကာ အသစ်အဆန်းတွေကို မြန်မြန်သင်ယူတတ်သူလို့ ဆိုကြပါတယ်။ စိတ်ဝင်စားမှု အမျိုးမျိုး ရှိတတ်တာကြောင့် အလုပ်တစ်ခုကို အဆုံးထိ ပြီးအောင်လုပ်ဖို့ အာရုံစိုက်သင့်ပါတယ်။"},
+        {mm:"ကရကဋ်",en:"Cancer",sym:"♋",emoji:"🦀",el:"ရေဓာတ်",sm:6,sd:21,em:7,ed:22,colour:"အဖြူရောင် / ငွေရောင်",day:"တနင်္လာနေ့",desc:"မိသားစုနဲ့ နီးစပ်သူတွေကို အလေးထားပြီး စာနာနားလည်တတ်သူလို့ ဆိုကြပါတယ်။ စိတ်ခံစားမှု နက်ရှိုင်းပြီး လုံခြုံမှုကို တန်ဖိုးထားတတ်တာကြောင့် ကိုယ့်စိတ်ကို ဂရုစိုက်ဖို့လည်း လိုပါတယ်။"},
+        {mm:"သိဟ်",en:"Leo",sym:"♌",emoji:"🦁",el:"မီးဓာတ်",sm:7,sd:23,em:8,ed:22,colour:"ရွှေရောင်",day:"တနင်္ဂနွေနေ့",desc:"ကိုယ့်ကိုယ်ကိုယ် ယုံကြည်မှုရှိပြီး လူအများကြားမှာ ထင်ပေါ်တတ်သူလို့ ဆိုကြပါတယ်။ ရက်ရောပြီး ဖန်တီးမှုအားကောင်းပေမယ့် ချီးမွမ်းမှုကို မျှော်လင့်တတ်တာကို သတိထားသင့်ပါတယ်။"},
+        {mm:"ကန်",en:"Virgo",sym:"♍",emoji:"🌾",el:"မြေဓာတ်",sm:8,sd:23,em:9,ed:22,colour:"အစိမ်းရင့်ရောင်",day:"ဗုဒ္ဓဟူးနေ့",desc:"အသေးစိတ် ဂရုစိုက်တတ်ပြီး စနစ်တကျ လုပ်ဆောင်ရာမှာ တော်သူလို့ ဆိုကြပါတယ်။ သူတစ်ပါးကို ကူညီလိုစိတ် ရှိပေမယ့် ကိုယ့်ကိုယ်ကိုယ် အပြစ်တင်လွန်းတာကို လျှော့သင့်ပါတယ်။"},
+        {mm:"တူ",en:"Libra",sym:"♎",emoji:"⚖️",el:"လေဓာတ်",sm:9,sd:23,em:10,ed:22,colour:"ပန်းရောင်",day:"သောကြာနေ့",desc:"မျှတမှုနဲ့ လှပမှုကို နှစ်သက်ပြီး လူမှုဆက်ဆံရေး ကောင်းသူလို့ ဆိုကြပါတယ်။ အားလုံး အဆင်ပြေစေချင်တာကြောင့် ဆုံးဖြတ်ချက် ချရာမှာ တွေဝေတတ်ပါတယ်။"},
+        {mm:"ဗြိစ္ဆာ",en:"Scorpio",sym:"♏",emoji:"🦂",el:"ရေဓာတ်",sm:10,sd:23,em:11,ed:21,colour:"အနီရင့်ရောင်",day:"အင်္ဂါနေ့",desc:"စိတ်ဓာတ် ပြင်းပြပြီး ရည်မှန်းချက်တစ်ခုကို စွဲစွဲမြဲမြဲ လိုက်လုပ်တတ်သူလို့ ဆိုကြပါတယ်။ ယုံကြည်ရတဲ့သူတွေအပေါ် သစ္စာရှိပေမယ့် သံသယများတတ်တာကို သတိထားသင့်ပါတယ်။"},
+        {mm:"ဓနု",en:"Sagittarius",sym:"♐",emoji:"🏹",el:"မီးဓာတ်",sm:11,sd:22,em:12,ed:21,colour:"ခရမ်းရောင်",day:"ကြာသပတေးနေ့",desc:"လွတ်လပ်မှုနဲ့ ခရီးသွားရတာကို နှစ်သက်ပြီး အကောင်းမြင်တတ်သူလို့ ဆိုကြပါတယ်။ ပွင့်လင်းစွာ ပြောတတ်တာကြောင့် စကားလုံးရွေးချယ်ရာမှာ သတိထားသင့်ပါတယ်။"},
+        {mm:"မကာရ",en:"Capricorn",sym:"♑",emoji:"🐐",el:"မြေဓာတ်",sm:12,sd:22,em:1,ed:19,colour:"အညိုရောင်",day:"စနေနေ့",desc:"တာဝန်ယူတတ်ပြီး ရေရှည်ရည်မှန်းချက်အတွက် စိတ်ရှည်ရှည် ကြိုးစားတတ်သူလို့ ဆိုကြပါတယ်။ အလုပ်ကို အလေးထားလွန်းတာကြောင့် အနားယူချိန်လည်း ပေးသင့်ပါတယ်။"},
+        {mm:"ကုမ်",en:"Aquarius",sym:"♒",emoji:"🏺",el:"လေဓာတ်",sm:1,sd:20,em:2,ed:18,colour:"အပြာရောင်",day:"စနေနေ့",desc:"အတွေးအခေါ် ဆန်းသစ်ပြီး ကိုယ်ပိုင်ဟန်နဲ့ နေတတ်သူလို့ ဆိုကြပါတယ်။ သူငယ်ချင်းတွေနဲ့ အဖွဲ့လိုက် လုပ်ရတာကို နှစ်သက်ပြီး လူမှုအကျိုးပြုလုပ်ငန်းတွေမှာလည်း စိတ်ဝင်စားတတ်ပါတယ်။"},
+        {mm:"မိန်",en:"Pisces",sym:"♓",emoji:"🐟",el:"ရေဓာတ်",sm:2,sd:19,em:3,ed:20,colour:"ပင်လယ်စိမ်းရောင်",day:"ကြာသပတေးနေ့",desc:"စိတ်ကူးယဉ် ကောင်းပြီး အနုပညာနဲ့ စာနာမှုမှာ အားသာသူလို့ ဆိုကြပါတယ်။ စိတ်ခံစားမှု လွယ်တတ်တာကြောင့် ကိုယ့်အတွက် အေးချမ်းတဲ့အချိန် ယူသင့်ပါတယ်။"}
+      ];
+      var ANIMALS=[
+        {mm:"ကြွက်",en:"Rat",emoji:"🐀",desc:"ဉာဏ်ရည်ထက်မြက်ပြီး အခွင့်အလမ်းကို မြန်မြန်မြင်တတ်သူလို့ ရိုးရာအရ ဆိုကြပါတယ်။ ငွေကြေးစုဆောင်းရာမှာ တော်ပေမယ့် စိုးရိမ်လွန်းတာကို လျှော့သင့်ပါတယ်။"},
+        {mm:"နွား",en:"Ox",emoji:"🐂",desc:"စိတ်ရှည်ပြီး အားကိုးရကာ အလုပ်ကို ဇွဲရှိရှိ လုပ်တတ်သူလို့ ဆိုကြပါတယ်။ တည်ငြိမ်မှုကို နှစ်သက်ပြီး ခေါင်းမာတတ်တာကတော့ သတိထားစရာပါ။"},
+        {mm:"ကျား",en:"Tiger",emoji:"🐅",desc:"ရဲရင့်ပြီး ဦးဆောင်လိုစိတ် ပြင်းပြသူလို့ ဆိုကြပါတယ်။ စိန်ခေါ်မှုတွေကို မကြောက်ပေမယ့် စိတ်လိုက်မာန်ပါ လုပ်တတ်တာကို သတိထားသင့်ပါတယ်။"},
+        {mm:"ယုန်",en:"Rabbit",emoji:"🐇",desc:"နူးညံ့သိမ်မွေ့ပြီး သတိကြီးကာ အေးချမ်းမှုကို နှစ်သက်သူလို့ ဆိုကြပါတယ်။ လူမှုဆက်ဆံရေး ကောင်းပေမယ့် ပဋိပက္ခကို ရှောင်လွန်းတတ်ပါတယ်။"},
+        {mm:"နဂါး",en:"Dragon",emoji:"🐉",desc:"စွမ်းအင်ပြည့်ဝပြီး ကိုယ့်ကိုယ်ကိုယ် ယုံကြည်မှုရှိကာ ထင်ပေါ်တတ်သူလို့ ဆိုကြပါတယ်။ ရည်မှန်းချက်ကြီးမားပေမယ့် စိတ်ရှည်ဖို့ လိုပါတယ်။"},
+        {mm:"မြွေ",en:"Snake",emoji:"🐍",desc:"ဉာဏ်ပညာရှိပြီး တည်ငြိမ်စွာ စဉ်းစားတတ်သူလို့ ဆိုကြပါတယ်။ လျှို့ဝှက်ဆန်းကြယ်တဲ့ ဟန်ရှိပြီး ဆုံးဖြတ်ချက်ကို သေချာစဉ်းစားပြီးမှ ချတတ်ပါတယ်။"},
+        {mm:"မြင်း",en:"Horse",emoji:"🐎",desc:"လွတ်လပ်မှုကို နှစ်သက်ပြီး တက်ကြွကာ ခရီးသွားရတာ ကြိုက်သူလို့ ဆိုကြပါတယ်။ စိတ်အားထက်သန်ပေမယ့် တစ်နေရာတည်းမှာ ကြာကြာနေရတာ ငြီးငွေ့တတ်ပါတယ်။"},
+        {mm:"ဆိတ်",en:"Goat",emoji:"🐐",desc:"ကြင်နာတတ်ပြီး အနုပညာစိတ် ရှိကာ အေးချမ်းမှုကို နှစ်သက်သူလို့ ဆိုကြပါတယ်။ စာနာမှုများပေမယ့် ဆုံးဖြတ်ရာမှာ တွေဝေတတ်ပါတယ်။"},
+        {mm:"မျောက်",en:"Monkey",emoji:"🐒",desc:"ဉာဏ်ရည်ထက်ပြီး ပျော်ရွှင်တတ်ကာ ပြဿနာဖြေရှင်းရာမှာ တော်သူလို့ ဆိုကြပါတယ်။ စူးစမ်းလိုစိတ်များပြီး အာရုံစိုက်မှု ပြောင်းလွယ်တတ်ပါတယ်။"},
+        {mm:"ကြက်",en:"Rooster",emoji:"🐓",desc:"စနစ်တကျရှိပြီး အသေးစိတ် ဂရုစိုက်ကာ အချိန်မှန်တတ်သူလို့ ဆိုကြပါတယ်။ ကိုယ့်အမြင်ကို ပွင့်လင်းစွာ ပြောတတ်တာကြောင့် စကားလုံး သတိထားသင့်ပါတယ်။"},
+        {mm:"ခွေး",en:"Dog",emoji:"🐕",desc:"သစ္စာရှိပြီး ရိုးသားကာ သူတစ်ပါးကို ကာကွယ်လိုစိတ် ရှိသူလို့ ဆိုကြပါတယ်။ တာဝန်ယူတတ်ပေမယ့် စိုးရိမ်လွန်းတတ်ပါတယ်။"},
+        {mm:"ဝက်",en:"Pig",emoji:"🐖",desc:"ရက်ရောပြီး စိတ်သဘောထားကောင်းကာ ဘဝကို ပျော်ရွှင်စွာ နေတတ်သူလို့ ဆိုကြပါတယ်။ သူတစ်ပါးကို အလွယ်တကူ ယုံကြည်တတ်တာကို သတိထားသင့်ပါတယ်။"}
+      ];
+      var ELEMENTS=[
+        {mm:"သစ်သား",en:"Wood",desc:"သစ်သားဓာတ်က ကြီးထွားတိုးတက်မှုနဲ့ ဖန်တီးမှုကို ကိုယ်စားပြုတယ်လို့ ဆိုကြပါတယ်။"},
+        {mm:"မီး",en:"Fire",desc:"မီးဓာတ်က တက်ကြွမှုနဲ့ စိတ်အားထက်သန်မှုကို ကိုယ်စားပြုတယ်လို့ ဆိုကြပါတယ်။"},
+        {mm:"မြေ",en:"Earth",desc:"မြေဓာတ်က တည်ငြိမ်မှုနဲ့ လက်တွေ့ကျမှုကို ကိုယ်စားပြုတယ်လို့ ဆိုကြပါတယ်။"},
+        {mm:"သတ္တု",en:"Metal",desc:"သတ္တုဓာတ်က ခိုင်မာမှုနဲ့ စည်းကမ်းရှိမှုကို ကိုယ်စားပြုတယ်လို့ ဆိုကြပါတယ်။"},
+        {mm:"ရေ",en:"Water",desc:"ရေဓာတ်က လိုက်လျောညီထွေမှုနဲ့ ဉာဏ်ပညာကို ကိုယ်စားပြုတယ်လို့ ဆိုကြပါတယ်။"}
+      ];
+      /* Chinese New Year (MMDD) for lunar years 1800-2201, from the Chinese calendar */
+      var CNY="0125 0213 0203 0123 0211 0131 0218 0207 0127 0214 0204 0125 0213 0201 0220 0209 0129 0216 0205 0126 0214 0203 0123 0211 0131 0218 0207 0127 0215 0204 0125 0213 0202 0220 0209 0129 0217 0205 0126 0214 0203 0123 0210 0130 0218 0207 0127 0215 0205 0124 0212 0201 0220 0208 0129 0217 0206 0126 0214 0203 0123 0210 0130 0218 0208 0127 0215 0205 0125 0211 0131 0219 0209 0129 0217 0206 0126 0213 0202 0122 0210 0130 0218 0208 0128 0215 0204 0124 0212 0131 0219 0209 0130 0217 0206 0126 0214 0202 0122 0210 0131 0219 0208 0129 0216 0204 0125 0213 0202 0122 0210 0130 0218 0206 0126 0214 0203 0123 0211 0201 0220 0208 0128 0216 0205 0124 0213 0202 0123 0210 0130 0217 0206 0126 0214 0204 0124 0211 0131 0219 0208 0127 0215 0205 0125 0213 0202 0122 0210 0129 0217 0206 0127 0214 0204 0124 0212 0131 0218 0208 0128 0215 0205 0125 0213 0202 0121 0209 0130 0217 0206 0127 0215 0203 0123 0211 0131 0218 0207 0128 0216 0205 0125 0213 0202 0220 0209 0129 0217 0206 0127 0215 0204 0123 0210 0131 0219 0207 0128 0216 0205 0124 0212 0201 0122 0209 0129 0218 0207 0126 0214 0203 0123 0210 0131 0219 0208 0128 0216 0205 0125 0212 0201 0122 0210 0129 0217 0207 0126 0213 0202 0123 0211 0131 0219 0208 0128 0215 0204 0124 0212 0201 0122 0210 0130 0217 0206 0126 0214 0202 0123 0211 0201 0219 0208 0128 0215 0204 0124 0212 0202 0121 0209 0129 0217 0205 0126 0214 0203 0123 0211 0131 0219 0207 0127 0215 0205 0124 0212 0202 0122 0209 0129 0217 0206 0126 0214 0203 0124 0210 0130 0218 0207 0127 0215 0205 0125 0212 0201 0121 0209 0129 0217 0207 0128 0215 0204 0124 0212 0131 0219 0208 0129 0216 0206 0126 0214 0202 0122 0210 0130 0217 0207 0127 0215 0203 0123 0211 0201 0219 0208 0129 0217 0205 0125 0213 0202 0122 0210 0130 0218 0207 0127 0215 0204 0123 0211 0201 0121 0208 0129 0216 0205 0125 0212 0202 0123 0210 0130 0218 0207 0126 0214 0203 0124 0211 0201 0220 0209 0128 0216 0205 0125 0212 0202 0123 0211 0130 0218 0207 0127 0214 0203 0124 0212 0131 0121 0208 0128 0215 0205 0125 0213 0202 0122 0210 0130 0217 0206 0127 0215 0204".split(" ");
+      function mmNum(n){return (typeof mmDigitsV6==="function")?mmDigitsV6(n):
+        String(n).replace(/[0-9]/g,function(d){return "၀၁၂၃၄၅၆၇၈၉"[+d];});}
+      function esc(s){return (typeof escV6==="function")?escV6(s):
+        String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+      function westernZodiac(m,d){
+        var md=m*100+d;
+        for(var i=0;i<WESTERN.length;i++){
+          var z=WESTERN[i],start=z.sm*100+z.sd,end=z.em*100+z.ed;
+          if(start<=end?(md>=start&&md<=end):(md>=start||md<=end))return z;
+        }
+        return WESTERN[0];
+      }
+      function cnyOf(year){
+        var t=CNY[year-1800];
+        if(!t)return null;
+        return {y:year,m:+t.slice(0,2),d:+t.slice(2,4)};
+      }
+      function chineseZodiac(y,m,d){
+        var md=m*100+d,cur=cnyOf(y);
+        if(!cur)return null;
+        var lunar=(md<cur.m*100+cur.d)?y-1:y;
+        var ai=((lunar-4)%12+12)%12;
+        var ei=Math.floor((((lunar-4)%10)+10)%10/2);
+        var start=cnyOf(lunar),next=cnyOf(lunar+1);
+        var end=null;
+        if(next){var dt=new Date(Date.UTC(next.y,next.m-1,next.d)-86400000);
+          end={y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};}
+        return {lunarYear:lunar,animal:ANIMALS[ai],element:ELEMENTS[ei],start:start,end:end};
+      }
+      function rangeText(z){
+        return mmNum(z.sd)+" "+MONTHS_MM[z.sm-1]+" – "+mmNum(z.ed)+" "+MONTHS_MM[z.em-1];
+      }
+      function dateText(t){
+        return t?(mmNum(t.d)+" "+MONTHS_MM[t.m-1]+" "+mmNum(t.y)):"—";
+      }
+      function refreshZodiacV6(){
+        var box=document.getElementById("zodiacBox");
+        var badge=document.getElementById("zodiacBadge");
+        if(!box)return;
+        var parsed=(typeof parseBirthDateFields==="function")?parseBirthDateFields():null;
+        if(!parsed||!parsed.iso){
+          box.innerHTML='<div class="info-box">မွေးသက္ကရာဇ် ထည့်ပြီး «တွက်ချက်မည်» ကို နှိပ်ပါ — အနောက်တိုင်း ရာသီခွင်နဲ့ တရုတ် ရာသီခွင် ပြပေးပါမယ်။</div>';
+          if(badge)badge.textContent="—";
+          return;
+        }
+        var w=westernZodiac(parsed.m,parsed.d);
+        var c=chineseZodiac(parsed.y,parsed.m,parsed.d);
+        if(badge)badge.textContent=w.mm+" · "+(c?c.animal.mm:"");
+        var html='<div class="zodiac-grid">';
+        html+='<div class="zodiac-sub"><div class="zodiac-head">'+
+          '<div class="zodiac-kind">အနောက်တိုင်း ရာသီခွင်</div>'+
+          '<div><div class="zodiac-name">'+esc(w.sym)+" "+esc(w.mm)+" ("+esc(w.en)+") "+esc(w.emoji)+'</div>'+
+          '<div class="zodiac-meta">'+esc(w.el)+" · "+esc(rangeText(w))+'</div></div></div>'+
+          '<p class="zodiac-desc">'+esc(w.desc)+'</p>'+
+          '<div class="zodiac-lucky">🍀 ကံကောင်းအရောင် — <strong>'+esc(w.colour)+'</strong> · ကံကောင်းနေ့ — <strong>'+esc(w.day)+'</strong></div></div>';
+        if(c){
+          html+='<div class="zodiac-sub"><div class="zodiac-head">'+
+            '<div class="zodiac-kind">တရုတ် ရာသီခွင်</div>'+
+            '<div><div class="zodiac-name">'+esc(c.animal.emoji)+" "+esc(c.element.mm)+esc(c.animal.mm)+
+            " ("+esc(c.element.en)+" "+esc(c.animal.en)+')</div>'+
+            '<div class="zodiac-meta">'+esc(dateText(c.start))+" မှ "+esc(dateText(c.end))+" အထိ</div></div></div>"+
+            '<p class="zodiac-desc">'+esc(c.animal.desc)+" "+esc(c.element.desc)+'</p></div>';
+        }
+        html+='</div>';
+        box.innerHTML=html;
+      }
+      window.ZODIAC_V6={western:westernZodiac,chinese:chineseZodiac,cnyOf:cnyOf,
+        WESTERN:WESTERN,ANIMALS:ANIMALS,ELEMENTS:ELEMENTS,refresh:refreshZodiacV6};
+      ["birthDay","birthMonth","birthYear"].forEach(function(id){
+        var el=document.getElementById(id);
+        if(el){el.addEventListener("input",refreshZodiacV6);
+          el.addEventListener("change",refreshZodiacV6);}
+      });
+      var strip=document.getElementById("summaryStrip");
+      if(strip&&window.MutationObserver){
+        new MutationObserver(refreshZodiacV6).observe(strip,{childList:true});
+      }
+      refreshZodiacV6();
+    })();
   </script>
 
   <script>
