@@ -879,7 +879,23 @@
       body.print-summary-only #sec-age-summary .age-part,
       body.print-summary-only #sec-age-summary .copy-row{display:none !important}
     }
-  </style>
+  
+    /* ===== Section navigation: menu -> one section only ===== */
+    .nav-hidden{display:none !important}
+    body.v6-section-view .grid-2{display:block}
+    body.v6-section-view .mobile-calc-bar{display:none !important}
+    .sec-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+    .sec-nav-bottom{margin:18px 0 0}
+    .sec-nav .btn{flex:1 1 200px;min-height:58px;font-size:1.02rem}
+    .sec-nav .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+    .sec-nav .nav-next-title{display:block;font-size:.85rem;font-weight:400;opacity:.85}
+    @media print{
+      .sec-nav{display:none !important}
+      .nav-hidden{display:block !important}
+      .summary-strip.nav-hidden{display:grid !important}
+      body.v6-section-view .grid-2{display:grid}
+    }
+</style>
 </head>
 <body>
   <div class="container">
@@ -1000,9 +1016,9 @@
       <div class="warn-box" id="dateWarn"></div>
     </section>
 
-    <nav class="menu-card" aria-label="သိချင်တာကို ရွေးရန်">
+    <nav class="menu-card" id="sec-menu" aria-label="သိချင်တာကို ရွေးရန်">
       <h2>ဘာကို သိချင်ပါသလဲ?</h2>
-      <p class="menu-note">ခလုတ်တစ်ခုကို နှိပ်လိုက်ရင် အဲဒီအပိုင်းဆီ တန်းရောက်သွားပါမယ်။ ရလဒ်အားလုံးကိုလည်း အောက်မှာ ဆက်ကြည့်နိုင်ပါတယ်။</p>
+      <p class="menu-note">ခလုတ်တစ်ခုကို နှိပ်လိုက်ရင် အဲဒီအပိုင်းတစ်ခုတည်းကိုပဲ ပြပေးပါမယ်။ ပြန်လာချင်ရင် «မာတိကာသို့ ပြန်သွားမည်» ကို နှိပ်ပါ။</p>
       <div class="menu-grid">
         <a class="menu-btn" href="#summaryStrip"><span>✨ အကျဉ်းချုပ် ရလဒ်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-age-summary"><span>🎂 အသက် အတိအကျ + အကျဉ်းချုပ် ကတ်</span><span class="go" aria-hidden="true">›</span></a>
@@ -3480,6 +3496,149 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         .observe(stripEl,{childList:true});
     }
     refreshAgeSummaryV6();
+  </script>
+
+  <script>
+    /* ===== Section navigation: menu shows one section at a time.
+       Calculation code above is untouched. ===== */
+    (function(){
+      var menu=document.getElementById("sec-menu");
+      var input=document.getElementById("sec-input");
+      var banner=document.getElementById("whatsNewBanner");
+      if(!menu)return;
+      var links=Array.prototype.slice.call(menu.querySelectorAll(".menu-btn[href^='#']"));
+      var order=[], titles={}, groups={};
+      links.forEach(function(a){
+        var id=a.getAttribute("href").slice(1);
+        var sec=document.getElementById(id);
+        if(!sec||order.indexOf(id)>=0)return;
+        order.push(id);
+        var span=a.querySelector("span");
+        titles[id]=span?span.textContent.trim():id;
+        var els=[sec];
+        if(id==="summaryStrip"&&sec.nextElementSibling&&
+           sec.nextElementSibling.classList.contains("copy-row"))
+          els.push(sec.nextElementSibling);
+        groups[id]=els;
+      });
+
+      function makeNav(id,position){
+        var i=order.indexOf(id);
+        var nav=document.createElement("div");
+        nav.className="sec-nav"+(position==="bottom"?" sec-nav-bottom":"");
+        nav.setAttribute("aria-label","အပိုင်း သွားလာရန်");
+        var back=document.createElement("button");
+        back.type="button";back.className="btn btn-primary";
+        back.textContent="⬅️ မာတိကာသို့ ပြန်သွားမည်";
+        back.addEventListener("click",function(){goMenu(true);});
+        nav.appendChild(back);
+        var prev=document.createElement("button");
+        prev.type="button";prev.className="btn";
+        prev.innerHTML="⬅️ ရှေ့အပိုင်း"+(i>0?'<span class="nav-next-title"></span>':"");
+        if(i>0){prev.querySelector(".nav-next-title").textContent=titles[order[i-1]];
+          prev.addEventListener("click",function(){goSection(order[i-1],true);});}
+        else prev.disabled=true;
+        nav.appendChild(prev);
+        var next=document.createElement("button");
+        next.type="button";next.className="btn";
+        next.innerHTML="နောက်အပိုင်း ➡️"+(i<order.length-1?'<span class="nav-next-title"></span>':"");
+        if(i<order.length-1){next.querySelector(".nav-next-title").textContent=titles[order[i+1]];
+          next.addEventListener("click",function(){goSection(order[i+1],true);});}
+        else next.disabled=true;
+        nav.appendChild(next);
+        return nav;
+      }
+      order.forEach(function(id){
+        var sec=document.getElementById(id);
+        var bottom=makeNav(id,"bottom");
+        if(id==="summaryStrip"){
+          var last=groups[id][groups[id].length-1];
+          last.parentNode.insertBefore(bottom,last.nextSibling);
+          groups[id].push(bottom);
+        }else{
+          sec.appendChild(bottom);
+        }
+      });
+
+      function setHidden(el,hide){if(el)el.classList.toggle("nav-hidden",!!hide);}
+      function applyView(id){
+        var isSection=!!(id&&groups[id]);
+        document.body.classList.toggle("v6-section-view",isSection);
+        setHidden(menu,isSection);
+        setHidden(input,isSection);
+        setHidden(banner,isSection);
+        order.forEach(function(sid){
+          groups[sid].forEach(function(el){setHidden(el,sid!==id);});
+        });
+        return isSection;
+      }
+      function scrollTop(){
+        try{window.scrollTo({top:0,behavior:"auto"});}
+        catch(e){window.scrollTo(0,0);}
+      }
+      function pushHash(hash){
+        try{history.pushState(null,"",hash);}
+        catch(e){location.hash=hash;}
+      }
+      function goSection(id,push){
+        if(!groups[id])return;
+        applyView(id);
+        if(push)pushHash("#"+id);
+        scrollTop();
+        var sec=document.getElementById(id);
+        var h=sec.querySelector("h2");
+        if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}
+      }
+      function goMenu(push){
+        applyView(null);
+        if(push)pushHash("#menu");
+        scrollTop();
+      }
+      window.goSectionV6=goSection;
+      window.goMenuV6=goMenu;
+
+      links.forEach(function(a){
+        a.addEventListener("click",function(ev){
+          ev.preventDefault();
+          goSection(a.getAttribute("href").slice(1),true);
+        });
+      });
+      function fromHash(){
+        var id=(location.hash||"").replace(/^#/,"");
+        if(id&&groups[id]){applyView(id);scrollTop();}
+        else applyView(null);
+      }
+      window.addEventListener("hashchange",fromHash);
+      window.addEventListener("popstate",fromHash);
+
+      /* After a successful calculate, land on the menu (input stays above it).
+         Listeners run after the inline onclick="calculateAll()". */
+      function afterCalculate(){
+        var warn=document.getElementById("dateWarn");
+        var parsed=(typeof parseBirthDateFields==="function")?parseBirthDateFields():null;
+        var bad=(parsed&&!parsed.iso)||
+          (warn&&warn.style.display==="block"&&
+           /Latitude|Longitude/.test(warn.textContent||""));
+        if(bad){applyView(null);return;}
+        if(typeof currentData!=="undefined"&&currentData){
+          applyView(null);
+          try{menu.scrollIntoView({behavior:"smooth",block:"start"});}
+          catch(e){menu.scrollIntoView();}
+        }
+      }
+      Array.prototype.forEach.call(
+        document.querySelectorAll(".form-actions .btn-primary,.mobile-calc-bar .btn"),
+        function(b){b.addEventListener("click",afterCalculate);});
+
+      /* Loading a saved family member returns to input + menu. */
+      if(typeof loadFamilyEntry==="function"){
+        var origLoad=loadFamilyEntry;
+        window.loadFamilyEntry=function(id){
+          origLoad(id);applyView(null);scrollTop();
+        };
+      }
+      fromHash();
+    })();
   </script>
 </body>
 </html>
