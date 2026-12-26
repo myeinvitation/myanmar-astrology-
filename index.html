@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" id="themeColorMeta" content="#0b1e3a">
   <meta name="color-scheme" content="light dark">
-  <title>မြန်မာ့ဗေဒင် တွက်ချက်စက် — Version 6 (Myanmar Astrology)</title>
+  <title>မြန်မာ့ဗေဒင် တွက်ချက်စက် — Version 6.1 (Myanmar Astrology)</title>
   <meta name="description" content="မဟာဘုတ်၊ မြန်မာပြက္ခဒိန်၊ သက်ရောက်၊ လဂ်/နက္ခတ်၊ ရက်ရာဇာ/ပြဿဒါး တွက်ချက်စက် — offline PWA">
 <script>
     /* အလင်း/အမှောင် ပုံစံ — သိမ်းထားတာရှိရင် အဲဒါ၊ မရှိရင် ဖုန်း/ကွန်ပျူတာ setting အတိုင်း */
@@ -871,6 +871,14 @@
     .disclaimer-box strong{display:block;margin-bottom:4px}
     footer{color:var(--dim);font-size:.92rem;line-height:1.8;padding-bottom:8px}
     footer a{color:var(--gold-light);display:inline-block;padding:6px 4px}
+    /* TIP Lab Official badge (Watson Security Center format) */
+    .official-badge{display:inline-flex;align-items:center;gap:6px;background:#0b1e3a;color:#f5cd5e;
+      border:1.5px solid #c9971c;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;
+      text-decoration:none;line-height:1.5;min-height:40px}
+    .official-badge:hover,.official-badge:focus-visible{background:#12305c;color:#ffe08a;outline:2px solid #f5cd5e;outline-offset:2px}
+    .header-official{margin-top:10px}
+    footer .official-badge{margin:6px 0}
+    @media print{.official-badge{background:#fff !important;color:#0b1e3a !important}}
 
     /* sticky calculate bar (phone) */
     .mobile-calc-bar{background:var(--surface);border-top:2px solid var(--gold)}
@@ -897,6 +905,37 @@
       body.print-summary-only #sec-age-summary .copy-row{display:none !important}
     }
   
+
+    /* ===== V6.1: Menu Groups, Monthly Calendar, 5-Year Forecast ===== */
+    .menu-group-title{grid-column:1/-1;font-size:1.02rem;font-weight:700;color:var(--gold-light);
+      margin:14px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--border-soft);line-height:1.6}
+    .menu-group-title:first-child{margin-top:0}
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+    .cal-nav .btn{min-width:56px;min-height:52px;font-size:1.2rem}
+    .cal-month-label{font-weight:700;color:var(--text);text-align:center;line-height:1.6}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+    .cal-head{text-align:center;font-size:.85rem;font-weight:700;color:var(--dim);padding:4px 0}
+    .cal-day{border:1px solid var(--border-soft);border-radius:10px;padding:6px 2px;text-align:center;
+      font-size:.85rem;background:var(--surface-soft);color:var(--muted);min-height:54px;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+    .cal-day.empty{background:transparent;border-color:transparent}
+    .cal-day.good{background:var(--deva-bg);border-color:var(--deva-bd);color:var(--deva-tx)}
+    .cal-day.bad{background:var(--rakkhasa-bg);border-color:var(--rakkhasa-bd);color:var(--rakkhasa-tx)}
+    .cal-day.warn{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-light)}
+    .cal-day.today{outline:2px solid var(--gold-bright);outline-offset:-1px}
+    .cal-day b{font-size:.98rem;line-height:1.1}
+    .cal-day small{font-size:.68rem;line-height:1.15}
+    .cal-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:.85rem;color:var(--muted);line-height:1.7}
+    .forecast-wrap{overflow-x:auto;margin-top:12px}
+    .forecast-table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:340px}
+    .forecast-table th,.forecast-table td{padding:9px 10px;border-bottom:1px solid var(--border-soft);
+      text-align:left;color:var(--muted);line-height:1.6}
+    .forecast-table th{background:#0b1e3a;color:#f5cd5e}
+    .forecast-table tr.current td{background:var(--gold-soft);color:var(--text);font-weight:700}
+    .check-row{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;color:var(--text);cursor:pointer}
+    .check-row input{width:26px;height:26px;flex:0 0 auto;accent-color:var(--gold)}
+    @media print{.cal-nav{display:none !important}
+      .cal-day,.forecast-table th,.forecast-table td{background:#ffffff !important;color:#111111 !important}}
     /* ===== Section navigation: menu -> one section only ===== */
     .nav-hidden{display:none !important}
     body.v6-section-view .grid-2{display:block}
@@ -924,6 +963,7 @@
           <p>မဟာဘုတ် • အဖွား • သက်ရောက် • လဂ်/နက္ခတ် • ဇနက သင်္ဘောပျက်ကိန်း • ကလေးနာမည်ပေးနည်း</p>
         </div>
       </div>
+      <div class="header-official"><a class="official-badge" href="https://tiplabmm.github.io/security/" target="_blank" rel="noopener">🛡 TIP Lab Official — စစ်ဆေးရန်</a></div>
       <div class="header-actions">
         <button class="btn btn-ghost" type="button" id="themeToggle" aria-pressed="false" onclick="toggleThemeV6()">🌙 အမှောင်ပုံစံ</button>
         <button class="btn btn-ghost" type="button" id="installBtn" style="display:none;" onclick="installApp()">📲 ဖုန်းမှာ App အဖြစ် ထည့်ရန်</button>
@@ -935,14 +975,18 @@
     </header>
 
     <section class="v6-banner" id="whatsNewBanner" hidden>
-      <h2>🎉 အသစ်ပါလာတာများ — Version 6</h2>
-      <div>ဒီတစ်ခါ update မှာ အောက်ပါ ၅ ခု အသစ်ထည့်ထားပါတယ် — အားလုံး ကိုယ့်မွေးသက္ကရာဇ်နဲ့ တွက်ပေးတာမို့ တစ်ယောက်ချင်းအတွက် သီးသန့်ဖြစ်ပြီး ဖုန်းထဲမှာပဲ တွက်ပါတယ်။</div>
+      <h2>🎉 အသစ်ပါလာတာများ — Version 6.1</h2>
+      <div>Version 6 ရဲ့ အသစ် ၅ ခုအပြင် Version 6.1 မှာ အောက်ပါတွေပါ ထပ်ထည့်ထားပါတယ် — အားလုံး ဖုန်းထဲမှာပဲ တွက်ပါတယ်။</div>
       <ul>
         <li>🌅 ဒီနေ့ကံ — နေ့တိုင်းပြောင်းတဲ့ ကိုယ့်ကံ</li>
         <li>📆 ရက်ကောင်းရွေးခြင်း — မင်္ဂလာဆောင်၊ အိမ်တက်၊ ဆိုင်ဖွင့်၊ ခရီးသွား</li>
         <li>🍀 ကံပွင့်အချက် — ကံပွင့်အရောင်၊ ကံပွင့်နေ့၊ ကံပွင့်ဂဏန်း</li>
         <li>💑 အတွဲကိုက်ညီမှု — နှစ်ယောက် မွေးသက္ကရာဇ်နဲ့ စစ်ရန်</li>
         <li>🧭 မွေးနေ့နံ စရိုက် — အားသာချက်၊ အားနည်းချက်</li>
+        <li>🗓️ တစ်လစာ ရက်ကောင်းပြက္ခဒိန် — ရက်ရာဇာ/ပြဿဒါး တစ်လလုံး ကြည့်ရန်</li>
+        <li>🔮 ၅ နှစ်စာ သက်ရောက်နှင့် ဇနကကိန်း ဇယား</li>
+        <li>🌍 ပြည်ပမွေးသူများအတွက် Timezone ရွေးချယ်ခွင့်နှင့် «မွေးချိန် မသိပါ»</li>
+        <li>↩️ နောက်ဆုံးတွက်ခဲ့သည့် အချက်အလက် အလိုအလျောက် ပြန်ဖြည့်ပေးခြင်း</li>
       </ul>
       <button class="btn btn-primary" type="button" style="min-height:52px;width:100%" onclick="dismissWhatsNew()">သိပါပြီ</button>
     </section>
@@ -970,9 +1014,36 @@
           </div>
           <span class="subtitle">ဥပမာ — 24/03/2000 (ရက်/လ/ခုနှစ်)</span>
         </div>
-        <label class="field">
-          မွေးချိန် (၂၄ နာရီ)
+        <div class="field">
+          <label for="birthTime">မွေးချိန် (၂၄ နာရီ)</label>
           <input type="time" id="birthTime" value="09:30">
+          <label class="check-row" for="unknownTime">
+            <input type="checkbox" id="unknownTime" onchange="toggleUnknownTime()">
+            <span>မွေးချိန် မသိပါ</span>
+          </label>
+          <span class="subtitle">မွေးချိန် မသိရင် အမှန်ခြစ်ပါ — လဂ်ကို မတွက်ဘဲ ကျန်တာတွေ တွက်ပေးပါမယ်။ စန်းနက္ခတ်က ခန့်မှန်း ဖြစ်ပါမယ်။</span>
+        </div>
+        <label class="field">
+          မွေးရာ စံတော်ချိန် (Timezone)
+          <select id="birthTz">
+            <option value="6.5" selected>မြန်မာ (UTC+6:30)</option>
+            <option value="7">ထိုင်း (UTC+7)</option>
+            <option value="8">စင်ကာပူ / မလေးရှား / တရုတ် (UTC+8)</option>
+            <option value="9">ဂျပန် / ကိုရီးယား (UTC+9)</option>
+            <option value="5.5">အိန္ဒိယ (UTC+5:30)</option>
+            <option value="6">ဘင်္ဂလားဒေ့ရှ် (UTC+6)</option>
+            <option value="5.75">နီပေါ (UTC+5:45)</option>
+            <option value="4">ယူအေအီး / ဒူဘိုင်း (UTC+4)</option>
+            <option value="0">ယူကေ / UTC (UTC+0)</option>
+            <option value="1">ဂျာမနီ / ပြင်သစ် (UTC+1)</option>
+            <option value="-5">အမေရိကန် အရှေ့ (UTC−5)</option>
+            <option value="-6">အမေရိကန် အလယ် (UTC−6)</option>
+            <option value="-7">အမေရိကန် တောင် (UTC−7)</option>
+            <option value="-8">အမေရိကန် အနောက် (UTC−8)</option>
+            <option value="10">ဩစတြေးလျ ဆစ်ဒနီ (UTC+10)</option>
+            <option value="12">နယူးဇီလန် (UTC+12)</option>
+          </select>
+          <span class="subtitle">ပြည်ပမှာ မွေးခဲ့ရင် မွေးရာနိုင်ငံရဲ့ စံတော်ချိန်ကို ရွေးပါ။ နွေရာသီ အချိန်ပြောင်းလဲမှု (DST) ကို မတွက်ထားပါ။</span>
         </label>
         <label class="field">
           မွေးရာမြို့ (လဂ်တွက်ရန် လတ္တီတွဒ်/လောင်ဂျီတွဒ်)
@@ -1028,6 +1099,7 @@
       <div class="form-actions">
         <button class="btn btn-primary" type="button" onclick="calculateAll()">✨ တွက်ချက်မည်</button>
         <button class="btn" id="saveBtn" type="button" onclick="saveCurrentToFamily()">💾 မိသားစုစာရင်းထဲ သိမ်းမည်</button>
+        <button class="btn" id="cancelEditBtn" type="button" style="display:none;" onclick="cancelFamilyEdit()">✖️ ပြင်ဆင်မှု ရပ်ပြီး အသစ်အဖြစ် သိမ်းရန်</button>
       </div>
     <div class="info-box" id="liveMmDate" style="margin-top:14px;border-color:var(--border);font-size:1.02rem;"></div>
       <div class="warn-box" id="dateWarn"></div>
@@ -1037,21 +1109,25 @@
       <h2>ဘာကို သိချင်ပါသလဲ?</h2>
       <p class="menu-note">ခလုတ်တစ်ခုကို နှိပ်လိုက်ရင် အဲဒီအပိုင်းတစ်ခုတည်းကိုပဲ ပြပေးပါမယ်။ ပြန်လာချင်ရင် «မာတိကာသို့ ပြန်သွားမည်» ကို နှိပ်ပါ။</p>
       <div class="menu-grid">
+        <div class="menu-group-title">✨ အကျဉ်းချုပ် &amp; ရာသီခွင်</div>
         <a class="menu-btn" href="#summaryStrip"><span>✨ အကျဉ်းချုပ် ရလဒ်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-age-summary"><span>🎂 အသက် အတိအကျ + အကျဉ်းချုပ် ကတ်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-zodiac"><span>✨ ရာသီခွင်များ</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-mmdate"><span>📅 မြန်မာပြက္ခဒိန်ရက်</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-daily"><span>🔮 ယနေ့ကံနှင့် ရက်ကောင်း စစ်ဆေးစက်</span><span class="go" aria-hidden="true">›</span></a>
+        <div class="menu-group-title">📅 နေ့စဉ် &amp; ရက်ကောင်း</div>
         <a class="menu-btn" href="#sec-today"><span>🌅 ဒီနေ့ကံ</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-event"><span>📆 ရက်ကောင်းရွေးခြင်း</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-daily"><span>🔮 ယနေ့ကံနှင့် ရက်ကောင်း စစ်ဆေးစက်</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-event"><span>📆 ရက်ကောင်းရွေးခြင်း &amp; တစ်လစာပြက္ခဒိန်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-naga"><span>🐉 နဂါးခေါင်း အလှည့်</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-lucky"><span>🍀 ကံပွင့်အချက်</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-char"><span>🧭 မွေးနေ့နံ စရိုက်</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-couple"><span>💑 အတွဲကိုက်ညီမှု</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-mmdate"><span>📅 မြန်မာပြက္ခဒိန်ရက်</span><span class="go" aria-hidden="true">›</span></a>
+        <div class="menu-group-title">🧭 မွေးဇာတာ &amp; မြန်မာ့ဗေဒင်</div>
         <a class="menu-btn" href="#sec-mahabote"><span>🧭 မဟာဘုတ်ခွင်နှင့် အဖွား</span><span class="go" aria-hidden="true">›</span></a>
-        <a class="menu-btn" href="#sec-thet"><span>⏳ သက်ရောက်ဂြိုဟ်</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-thet"><span>⏳ သက်ရောက်ဂြိုဟ် &amp; ၅ နှစ်စာ</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-lagna"><span>🌙 လဂ်နှင့် စန်းနက္ခတ်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-janaka"><span>⛵ ဇနက သင်္ဘောပျက်ကိန်း</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-lucky"><span>🍀 ကံပွင့်အချက်</span><span class="go" aria-hidden="true">›</span></a>
+        <a class="menu-btn" href="#sec-char"><span>🧭 မွေးနေ့နံ စရိုက်</span><span class="go" aria-hidden="true">›</span></a>
+        <div class="menu-group-title">🧰 ကိရိယာများ</div>
+        <a class="menu-btn" href="#sec-couple"><span>💑 အတွဲကိုက်ညီမှု</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-naming"><span>👶 ကလေးနာမည်ပေးနည်း</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-reverse"><span>🔄 မြန်မာရက် → အင်္ဂလိပ်ရက်</span><span class="go" aria-hidden="true">›</span></a>
         <a class="menu-btn" href="#sec-family"><span>👨‍👩‍👧‍👦 မိသားစုစာရင်း</span><span class="go" aria-hidden="true">›</span></a>
@@ -1068,7 +1144,7 @@
       </div>
       <div class="summary-card" id="summaryCard">
         <h3>💌 မွေးနေ့ အကျဉ်းချုပ်</h3>
-        <p class="card-sub">မြန်မာ့ဗေဒင် တွက်ချက်စက် — Version 6</p>
+        <p class="card-sub">မြန်မာ့ဗေဒင် တွက်ချက်စက် — Version 6.1</p>
         <div id="summaryCardBody" aria-live="polite"></div>
         <div class="card-foot">TIP LAB mm</div>
       </div>
@@ -1140,6 +1216,20 @@
       </div>
       <div class="v6-actions"><button class="btn btn-primary" type="button" onclick="checkEventDay()">ရက်ကောင်း ဟုတ်/မဟုတ် စစ်မည်</button></div>
       <div class="info-box v6-big" id="eventBox" style="margin-top:12px;"></div>
+      <h3 style="margin:20px 0 0;">🗓️ တစ်လစာ ရက်ကောင်းပြက္ခဒိန်</h3>
+      <div class="cal-nav">
+        <button class="btn" type="button" onclick="shiftCalMonth(-1)" aria-label="ရှေ့လ">‹</button>
+        <div class="cal-month-label" id="calMonthLabel">—</div>
+        <button class="btn" type="button" onclick="shiftCalMonth(1)" aria-label="နောက်လ">›</button>
+      </div>
+      <div class="cal-grid" id="monthlyCalGrid"></div>
+      <div class="cal-legend">
+        <span>🟢 ရက်ရာဇာ / ကောင်း</span>
+        <span>🔴 ပြဿဒါး / သတိပြု</span>
+        <span>🟡 မွန်းလွဲပြဿဒါး</span>
+        <span>🌕 လပြည့် · 🌑 လကွယ်</span>
+      </div>
+      <div class="subtitle" style="margin-top:6px;">ကိုယ့်မွေးနံအတွက် ရက်ရာဇာ/ပြဿဒါး သတ်မှတ်ချက်ကို ပြထားတာပါ — ရိုးရာအယူအရ အထောက်အကူပြုသာ ဖြစ်ပါတယ်။</div>
     </section>
 
     <div class="grid-2">
@@ -1160,7 +1250,14 @@
             <label class="birthdate-part">လ<input type="text" id="coupleAMonth" inputmode="numeric" maxlength="2" placeholder="03" oninput="onV6DateInput(this,'coupleAYear')"></label>
             <span class="birthdate-sep" aria-hidden="true">/</span>
             <label class="birthdate-part">ခုနှစ်<input type="text" id="coupleAYear" inputmode="numeric" maxlength="4" placeholder="2000" oninput="onV6DateInput(this,'')"></label>
-          </div></div>
+          </div>
+          <label class="field" style="margin-top:10px;">ပထမလူ ဗုဒ္ဓဟူး / ရာဟု
+            <select id="coupleARahu">
+              <option value="wed">ဗုဒ္ဓဟူး (မွန်းတည့်မတိုင်မီ)</option>
+              <option value="rahu">ရာဟု (မွန်းလွဲ)</option>
+            </select>
+            <span class="subtitle">ဗုဒ္ဓဟူးနေ့ မွေးသူများအတွက်သာ — မွန်းလွဲမွေးရင် ရာဟု ရွေးပါ။</span>
+          </label></div>
         <div class="field"><span>ဒုတိယလူ မွေးသက္ကရာဇ် (ရက် / လ / ခုနှစ်)</span>
           <div class="birthdate-row">
             <label class="birthdate-part">ရက်<input type="text" id="coupleBDay" inputmode="numeric" maxlength="2" placeholder="24" oninput="onV6DateInput(this,'coupleBMonth')"></label>
@@ -1168,7 +1265,14 @@
             <label class="birthdate-part">လ<input type="text" id="coupleBMonth" inputmode="numeric" maxlength="2" placeholder="03" oninput="onV6DateInput(this,'coupleBYear')"></label>
             <span class="birthdate-sep" aria-hidden="true">/</span>
             <label class="birthdate-part">ခုနှစ်<input type="text" id="coupleBYear" inputmode="numeric" maxlength="4" placeholder="2000" oninput="onV6DateInput(this,'')"></label>
-          </div></div>
+          </div>
+          <label class="field" style="margin-top:10px;">ဒုတိယလူ ဗုဒ္ဓဟူး / ရာဟု
+            <select id="coupleBRahu">
+              <option value="wed">ဗုဒ္ဓဟူး (မွန်းတည့်မတိုင်မီ)</option>
+              <option value="rahu">ရာဟု (မွန်းလွဲ)</option>
+            </select>
+            <span class="subtitle">ဗုဒ္ဓဟူးနေ့ မွေးသူများအတွက်သာ — မွန်းလွဲမွေးရင် ရာဟု ရွေးပါ။</span>
+          </label></div>
       </div>
       <div class="v6-actions"><button class="btn btn-primary" type="button" onclick="checkCouple()">ကိုက်ညီမှု စစ်မည်</button></div>
       <div class="info-box v6-big" id="coupleBox" style="margin-top:12px;"></div>
@@ -1202,6 +1306,9 @@
         </div>
         <div class="info-box" id="thetDesc"></div>
         <ol class="step-list" id="thetSteps"></ol>
+        <h3 style="margin:18px 0 0;">🔮 နောင်လာမည့် ၅ နှစ်စာ သက်ရောက်နှင့် ဇနကကိန်း</h3>
+        <div class="forecast-wrap"><table class="forecast-table" id="fiveYearTable"></table></div>
+        <div class="subtitle" style="margin-top:6px;">မွေးနေ့ရောက်တဲ့နှစ်အလိုက် ဝင်ဆဲအသက်နဲ့ တွက်ထားတာပါ — ရိုးရာအယူအရ အထောက်အကူပြုသာ ဖြစ်ပါတယ်။</div>
       </section>
     </div>
 
@@ -1301,6 +1408,7 @@
         <button class="btn btn-sm" type="button" onclick="exportFamily()">⬇️ Export JSON</button>
         <label class="btn btn-sm" style="cursor:pointer;">⬆️ Import JSON<input type="file" id="importFile" accept="application/json" style="display:none;" onchange="importFamily(event)"></label></span>
       </div>
+      <p class="subtitle" style="margin:0 0 12px;">«ပြန်ဖွင့်ကြည့်မည်» / «ပြင်ရန်» နှိပ်ပြီး အချက်အလက် ပြင်ပြီးရင် အပေါ်က «ပြင်ဆင်ချက်ကို အပ်ဒိတ်သိမ်းမည်» ကို နှိပ်ပါ — စာရင်းအသစ် မပွားဘဲ မူရင်းကို ပြင်ပေးပါမယ်။</p>
       <div class="family-list" id="familyList"></div>
     </section>
 
@@ -1311,7 +1419,9 @@
 
     <footer>
       ရိုးရာပညာ အထောက်အကူပြု ကိရိယာသာ ဖြစ်ပါသည် — ဆုံးဖြတ်ချက်အကြီးများအတွက် ဆရာနှင့် တိုင်ပင်ပါ။ ဒေတာများကို သင်၏ Browser (localStorage) ထဲတွင်သာ သိမ်းဆည်းထားပါသည်။<br>
-      <strong>TIP LAB mm</strong> · <a href="https://t.me/tiplabmm" id="telegramLink" style="color:var(--gold-light);">Telegram Channel</a> · Version 6<br>
+      <a class="official-badge" href="https://tiplabmm.github.io/security/" target="_blank" rel="noopener">🛡 TIP Lab Official — စစ်ဆေးရန်</a><br>
+      ဤ website သည် TIP Lab တရားဝင် website ဖြစ်ပါတယ် · တရားဝင် link စာရင်း — <a href="https://tiplabmm.github.io/security/" target="_blank" rel="noopener">tiplabmm.github.io/security</a><br>
+      <strong>TIP LAB mm</strong> · <a href="https://t.me/tiplabmm" id="telegramLink" style="color:var(--gold-light);">Telegram Channel</a> · Version 6.1<br>
       © 2026 TIP LAB mm · CC BY-NC-SA 4.0 (အခမဲ့ မျှဝေနိုင်သည်၊ ရောင်းချခွင့် မရှိ)
     </footer>
     <div class="mobile-calc-bar"><button class="btn btn-primary" type="button" onclick="calculateAll();document.getElementById('summaryStrip').scrollIntoView({behavior:'smooth',block:'start'})">✨ တွက်ချက်မည်</button></div>
@@ -2470,7 +2580,10 @@ return {chart,sunriseApprox,lahiriAyanamsa};
     };
 
     const STORAGE_KEY = "mm_astrology_family_v1";
+    const LAST_INPUT_KEY = "mm_last_input_v6";
     let currentData = null;
+    let editingFamilyId = null;
+    let calViewDate = new Date();
     let currentNakFilter = "all";
     let currentBabyGender = "all";
 
@@ -2547,11 +2660,13 @@ return {chart,sunriseApprox,lahiriAyanamsa};
     function exportFamily(){const blob=new Blob([JSON.stringify(loadFamily(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='myanmar-astrology-family.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
     function importFamily(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{const arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;const clean=arr.filter(x=>x&&x.dateStr).map(x=>({...x,id:x.id||Date.now()+Math.random()}));saveFamily(clean.concat(loadFamily()));renderFamily();alert('မိသားစုစာရင်း import ပြီးပါပြီ။');}catch{alert('JSON ဖိုင် မှားနေပါသည်။');}});}
     async function shareResultImage(){
-      if(!currentData)return;const c=currentData;const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+      if(!currentData)return;
+      try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}
+      const c=currentData;const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
       x.fillStyle='#0f172a';x.fillRect(0,0,1080,1350);x.strokeStyle='#f59e0b';x.lineWidth=6;x.strokeRect(36,36,1008,1278);
       x.fillStyle='#fcd34d';x.textAlign='center';x.font='bold 54px Pyidaungsu, sans-serif';x.fillText('မြန်မာ့ဗေဒင် တွက်ချက်စက်',540,130);
       const name=document.getElementById('personName').value.trim();
-      const lines=[name?`အမည် — ${name}`:'',`မွေးရက် — ${formatDisplayDate(c.dateStr)} ${c.timeStr}`,c.cityName?`မွေးရာမြို့ — ${c.cityName}`:'',`မြန်မာခုနှစ် — ${toMmDigits(c.mmYear)} (${toMmDigits(c.mahaboteRem)} ကြွင်း)`,c.mmDateStr?`မြန်မာရက် — ${c.mmDateStr}`:'',`မွေးနံ — ${c.dayObj.name} · ${c.phwarHouse}ဖွား`,`သက်ရောက် — ${THET_NAMES[c.thetPlanetNum]}ဂြိုဟ် (${toMmDigits(c.enteringAge)} နှစ်ဝင်)`,`လဂ် — ${c.lagnaSign.name}${c.coordsUsedDefault?' (ခန့်မှန်း)':''}`,`စန်းနက္ခတ် — ${c.nak.name} ပါဒ် ${toMmDigits(c.pada)} (${c.nak.gana})`,`ဇနကကိန်း — ${c.janakaStage.title}`].filter(Boolean);
+      const lines=[name?`အမည် — ${name}`:'',`မွေးရက် — ${formatDisplayDate(c.dateStr)} ${c.unknownTime?'မွေးချိန် မသိ':c.timeStr}`,c.cityName?`မွေးရာမြို့ — ${c.cityName}`:'',`မြန်မာခုနှစ် — ${toMmDigits(c.mmYear)} (${toMmDigits(c.mahaboteRem)} ကြွင်း)`,c.mmDateStr?`မြန်မာရက် — ${c.mmDateStr}`:'',`မွေးနံ — ${c.dayObj.name} · ${c.phwarHouse}ဖွား`,`သက်ရောက် — ${THET_NAMES[c.thetPlanetNum]}ဂြိုဟ် (${toMmDigits(c.enteringAge)} နှစ်ဝင်)`,c.unknownTime?'လဂ် — မွေးချိန် မသိ၍ မတွက်ပါ':`လဂ် — ${c.lagnaSign.name}${c.coordsUsedDefault?' (ခန့်မှန်း)':''}`,`စန်းနက္ခတ် — ${c.nak.name} ပါဒ် ${toMmDigits(c.pada)} (${c.nak.gana})`,`ဇနကကိန်း — ${c.janakaStage.title}`].filter(Boolean);
       x.fillStyle='#f8fafc';x.font='40px Pyidaungsu, sans-serif';lines.forEach((l,i)=>x.fillText(l,540,270+i*92));
       x.fillStyle='#94a3b8';x.font='30px Pyidaungsu, sans-serif';x.fillText('TIP LAB mm · ရိုးရာပညာ အထောက်အကူပြု',540,1240);
       const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'myanmar-astrology-result.png',{type:'image/png'});
@@ -2620,6 +2735,64 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       document.getElementById("checkDay").value=String(Number(p[2])).padStart(2,"0");
       document.getElementById("checkMonth").value=String(Number(p[1])).padStart(2,"0");
       document.getElementById("checkYear").value=p[0];
+    }
+
+
+    function toggleUnknownTime(){
+      const unk=document.getElementById("unknownTime").checked;
+      const tEl=document.getElementById("birthTime");
+      tEl.disabled=unk;
+      tEl.style.opacity=unk?".5":"1";
+    }
+    function saveLastInput(){
+      try{
+        const p=parseBirthDateFields();
+        if(!p.iso)return;
+        localStorage.setItem(LAST_INPUT_KEY,JSON.stringify({
+          name:document.getElementById("personName").value.trim(),
+          dateStr:p.iso,
+          timeStr:document.getElementById("birthTime").value||"09:30",
+          unknownTime:document.getElementById("unknownTime").checked,
+          tz:document.getElementById("birthTz").value||"6.5",
+          cityVal:document.getElementById("birthCity").value,
+          customCity:document.getElementById("customCity").value.trim(),
+          lat:document.getElementById("birthLat").value.trim(),
+          lon:document.getElementById("birthLon").value.trim(),
+          rahuChoice:document.getElementById("rahuChoice").value
+        }));
+      }catch(e){}
+    }
+    function restoreLastInput(){
+      try{
+        const raw=localStorage.getItem(LAST_INPUT_KEY);
+        if(!raw)return false;
+        const sv=JSON.parse(raw);
+        if(!sv||!sv.dateStr)return false;
+        if(sv.name)document.getElementById("personName").value=sv.name;
+        setBirthDateStr(sv.dateStr);
+        if(sv.timeStr)document.getElementById("birthTime").value=sv.timeStr;
+        if(sv.unknownTime){
+          document.getElementById("unknownTime").checked=true;
+          toggleUnknownTime();
+        }
+        const tzEl=document.getElementById("birthTz");
+        if(sv.tz&&Array.prototype.some.call(tzEl.options,o=>o.value===String(sv.tz)))
+          tzEl.value=String(sv.tz);
+        const cityEl=document.getElementById("birthCity");
+        if(sv.cityVal&&Array.prototype.some.call(cityEl.options,o=>o.value===sv.cityVal)){
+          cityEl.value=sv.cityVal;
+          document.getElementById("customCityPanel").classList.toggle("show",sv.cityVal==="custom");
+        }
+        if(sv.customCity){
+          const nameEl=document.getElementById("customCity");
+          nameEl.value=sv.customCity;
+          nameEl.dataset.auto=(sv.cityVal==="custom")?"0":"1";
+        }
+        if(sv.lat)document.getElementById("birthLat").value=String(sv.lat);
+        if(sv.lon)document.getElementById("birthLon").value=String(sv.lon);
+        if(sv.rahuChoice)document.getElementById("rahuChoice").value=sv.rahuChoice;
+        return true;
+      }catch(e){return false;}
     }
 
     function updateLiveMmDate(){
@@ -2697,7 +2870,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
           renderV6Personal();
     }
 
-    function computeChart(dateStr, timeStr, cityVal, rahuChoice = "auto", customCityName = "", latIn = null, lonIn = null) {
+    function computeChart(dateStr, timeStr, cityVal, rahuChoice = "auto", customCityName = "", latIn = null, lonIn = null, tzOffsetHours = 6.5, unknownTime = false) {
       const [y, m, d] = dateStr.split("-").map(Number);
       const [hh, mm] = (timeStr || "09:30").split(":").map(Number);
       const parts = (cityVal || "21.9588|96.0891|မန္တလေး").split("|");
@@ -2714,7 +2887,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       let dayObj = DAYS[jsDay];
 
       if (jsDay === 3) {
-        if (rahuChoice === "rahu" || (rahuChoice === "auto" && hh >= 12)) {
+        if (rahuChoice === "rahu" || (rahuChoice === "auto" && !unknownTime && hh >= 12)) {
           dayObj = RAHU_DAY;
         }
       }
@@ -2748,15 +2921,17 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       const thetPlanetNum = THET_CYCLE[(startCycleIdx + thetRem) % 8];
 
       // Local Solar Time adjustment
-      const diffMins = (lon - 97.5) * 4;
+      const tz = Number.isFinite(Number(tzOffsetHours)) ? Number(tzOffsetHours) : 6.5;
+      const diffMins = (lon - tz * 15) * 4;
       const totalMins = hh * 60 + mm + diffMins;
       const normMins = ((totalMins % 1440) + 1440) % 1440;
       const lstH = Math.floor(normMins / 60);
       const lstM = Math.round(normMins % 60);
 
       // Accurate astronomy: Meeus Sun/Moon + Lahiri ayanamsa + LST lagna.
-      // Birth time is Myanmar Standard Time (UTC+06:30) -> UTC instant.
-      const utcMs = Date.UTC(y, m - 1, d, hh, mm) - 6.5 * 3600000;
+      // Convert local birth time using selected timezone offset (default Myanmar UTC+06:30).
+      // Unknown birth time: 09:30 placeholder — lagna not shown, Moon/nakshatra approximate.
+      const utcMs = Date.UTC(y, m - 1, d, hh, mm) - tz * 3600000;
       const astroChart = ASTRO.chart(new Date(utcMs), lat, lon);
       const sunSignIdx = astroChart.sun.sign.index;
       const lagnaSignIdx = astroChart.lagna.sign.index;
@@ -2769,7 +2944,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       const janakaStage = JANAKA_STAGES[janakaRem];
 
       return {
-        dateStr, timeStr, cityVal, regionName, cityName, customCityName: (customCityName || "").trim(), rahuChoice,
+        dateStr, timeStr, cityVal, regionName, cityName, customCityName: (customCityName || "").trim(), rahuChoice, tzOffset: tz, unknownTime: !!unknownTime,
         y, m, d, hh, mm, jsDay,
         lstStr: `${String(lstH).padStart(2, "0")}:${String(lstM).padStart(2, "0")}`,
         diffMins: Math.round(diffMins),
@@ -2793,6 +2968,9 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       const cityVal = document.getElementById("birthCity").value;
       const customCityName = document.getElementById("customCity").value.trim();
       const rahuChoice = document.getElementById("rahuChoice").value;
+      const tzParsed = parseFloat(document.getElementById("birthTz").value);
+      const tzOffset = Number.isFinite(tzParsed) ? tzParsed : 6.5;
+      const unknownTime = document.getElementById("unknownTime").checked;
       const coords = readCoords();
       const warn=document.getElementById("dateWarn");
       const sel=new Date(dateStr+"T00:00:00"); const today=new Date(); today.setHours(0,0,0,0);
@@ -2807,8 +2985,9 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       const isWed = new Date(y, m - 1, d).getDay() === 3;
       document.getElementById("rahuWrap").style.display = isWed ? "flex" : "none";
 
-      currentData = computeChart(dateStr, timeStr, cityVal, rahuChoice, customCityName, latIn, lonIn);
+      currentData = computeChart(dateStr, timeStr, cityVal, rahuChoice, customCityName, latIn, lonIn, tzOffset, unknownTime);
       currentData.coordsUsedDefault = !!coords.usedDefault;
+      saveLastInput();
       renderAll();
     }
 
@@ -2835,8 +3014,8 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         </div>
         <div class="stat-box">
           <div class="k">လဂ် / နက္ခတ်</div>
-          <div class="v">${c.lagnaSign.name.split(" ")[0]}လဂ်</div>
-          <div class="s">${c.nak.name} (${c.nak.gana})</div>
+          <div class="v">${c.unknownTime?"လဂ် မတွက်နိုင်":c.lagnaSign.name.split(" ")[0]+"လဂ်"}</div>
+          <div class="s">${c.nak.name} (${c.nak.gana})${c.unknownTime?" · ခန့်မှန်း":""}</div>
         </div>
       `;
 
@@ -2888,16 +3067,21 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         <li>ဝင်ဆဲအသက် ${toMmDigits(c.enteringAge)} ÷ ၈ = အကြွင်း <strong>${toMmDigits(c.enteringAge % 8)}</strong></li>
         <li>မွေးနံ <strong>${c.dayObj.name}</strong> မှ စရေတွက်လျှင် <strong>${THET_NAMES[c.thetPlanetNum]}ဂြိုဟ်</strong> ကျရောက်ပါသည်။</li>
       `;
+      renderFiveYearForecast(c);
 
       // Lagna & Nakshatra
       const ganaCls = ganaBadgeClass(c.nak.gana);
       document.getElementById("nakshatraGanaBadge").className = `pill ${ganaCls}`;
       document.getElementById("nakshatraGanaBadge").textContent = `${c.nak.name} • ${c.nak.gana}`;
-      document.getElementById("lagnaBox").innerHTML = `
+      document.getElementById("lagnaBox").innerHTML = c.unknownTime ? `
+        <strong>လဂ် (Ascendant): မွေးချိန် မသိ၍ တွက်မရနိုင်ပါ</strong><br>
+        တနင်္ဂနွေရှိရာ ရာသီ: ${c.sunSign.name}<br>
+        <span class="subtitle">မွေးချိန်အတိအကျ သိရှိပါက «မွေးချိန် မသိပါ» အမှန်ခြစ်ကို ပြန်ဖြုတ်ပြီး ချိန်ထည့်ကာ ပြန်တွက်ပါ။ စန်းနက္ခတ်ကိုလည်း ခန့်မှန်းအဖြစ်သာ ကြည့်ပါ။</span>
+      ` : `
         <strong>လဂ် (Ascendant): ${c.lagnaSign.name} ${toMmDigits(c.astroChart.lagna.sign.degreeInSign.toFixed(1))}°</strong><br>
         လဂ်အရှင်သခင်ဂြိုဟ်: <strong>${c.lagnaSign.lord}</strong><br>
         တနင်္ဂနွေရှိရာ ရာသီ: ${c.sunSign.name}<br>
-        မွေးရာမြို့ (${escapeHtml(c.cityName)}): lat ${c.lat}, lon ${c.lon}${c.coordsUsedDefault?' (ကိုဩဒိနိတ် မထည့်ထားလို့ ရန်ကုန်နဲ့ ခန့်မှန်းထားသော လဂ် ဖြစ်ပါတယ်)':''} · Lahiri ayanamsa ${toMmDigits(c.astroChart.ayanamsa.toFixed(2))}°<br><span class="subtitle">နေဒီဂရီ ±၀.၀၁°၊ လဒီဂရီ ±၀.၁° ခန့် တိကျပြီး မွေးချိန် ၁ မိနစ် လွဲလျှင် လဂ် ၀.၂၅° ခန့် လွဲနိုင်ပါသည်။</span>
+        မွေးရာမြို့ (${escapeHtml(c.cityName)}): lat ${c.lat}, lon ${c.lon} · UTC${c.tzOffset>=0?"+":""}${c.tzOffset}${c.coordsUsedDefault?' (ကိုဩဒိနိတ် မထည့်ထားလို့ ရန်ကုန်နဲ့ ခန့်မှန်းထားသော လဂ် ဖြစ်ပါတယ်)':''} · Lahiri ayanamsa ${toMmDigits(c.astroChart.ayanamsa.toFixed(2))}°<br><span class="subtitle">နေဒီဂရီ ±၀.၀၁°၊ လဒီဂရီ ±၀.၁° ခန့် တိကျပြီး မွေးချိန် ၁ မိနစ် လွဲလျှင် လဂ် ၀.၂၅° ခန့် လွဲနိုင်ပါသည်။</span>
       `;
       document.getElementById("nakshatraBox").innerHTML = `
         <strong>စန်းနက္ခတ်: ${c.nak.name} (ပါဒ် ${toMmDigits(c.pada)})</strong><br>
@@ -3040,13 +3224,19 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       }
       const syls=splitSyllables(input).filter(x=>syllableBase(x));
       if(!syls.length){out.innerHTML=`<span class="subtitle">မြန်မာအက္ခရာ မတွေ့ရှိပါ။</span>`;return;}
-      out.innerHTML=syls.map((syl,i)=>{
+      let fCnt=0,eCnt=0,sCnt=0;
+      const cards=syls.map((syl,i)=>{
         const base=syllableBase(syl);const d=getDayPlanetFromChar(base);
         if(!d)return `<div class="syl-card"><strong>${escapeHtml(syl)}</strong><span class="subtitle">အက္ခရာ ${escapeHtml(base)} — ဂြိုဟ်မသတ်မှတ်</span></div>`;
         const rel=getRelation(currentData.dayObj.num,d.num);
+        if(rel.label.includes("မိတ်ဘက်"))fCnt++;
+        else if(rel.label.includes("ရန်ဘက်"))eCnt++;
+        else if(rel.label.includes("တူ"))sCnt++;
         const marks=[];if(/[\u103b\u103c]/.test(syl))marks.push("ပင့်/ရစ်");if(/\u103d/.test(syl))marks.push("ဝဆွဲ");if(/\u103e/.test(syl))marks.push("ဟထိုး");if(/[\u102b-\u1036]/.test(syl))marks.push("သရ");if(/\u103a/.test(syl))marks.push("အသတ်");
         return `<div class="syl-card"><strong style="font-size:1.05rem;color:var(--gold-light);">${escapeHtml(syl)}${i===0?" ★အစ":""}</strong><span class="subtitle">အခြေခံ ${escapeHtml(base)} · ${d.name} (${toMmDigits(d.num)})${marks.length?" · "+marks.join("/"):""}</span><span class="pill ${rel.cls}" style="padding:1px 7px;font-size:0.72rem;margin-top:2px;">${rel.label}</span></div>`;
       }).join("");
+      const summary=`<div class="info-box" style="grid-column:1/-1;"><strong>အကျဉ်းချုပ် —</strong> မိတ်ဘက် ${toMmDigits(fCnt)} · မွေးနံတူ ${toMmDigits(sCnt)} · ရန်ဘက် ${toMmDigits(eCnt)}${eCnt?"<br><span class=\"subtitle\">ရန်ဘက်အက္ခရာ ပါနေပါတယ် — ရိုးရာအရ ရှောင်လေ့ရှိလို့ အခြားအက္ခရာနဲ့ ပြောင်းစဉ်းစားပါ။</span>":""}</div>`;
+      out.innerHTML=summary+cards;
     }
 
     // Family List localStorage
@@ -3062,16 +3252,29 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }
 
+    function setEditingFamily(id){
+      editingFamilyId=id||null;
+      const sb=document.getElementById("saveBtn");
+      if(sb)sb.textContent=editingFamilyId?"💾 ပြင်ဆင်ချက်ကို အပ်ဒိတ်သိမ်းမည်":"💾 မိသားစုစာရင်းထဲ သိမ်းမည်";
+      const cb=document.getElementById("cancelEditBtn");
+      if(cb)cb.style.display=editingFamilyId?"":"none";
+    }
+    function cancelFamilyEdit(){
+      setEditingFamily(null);
+      if(typeof toastV6==="function")toastV6("ပြင်ဆင်မှု ရပ်လိုက်ပါပြီ — သိမ်းရင် အသစ်အဖြစ် သိမ်းပါမယ်။");
+    }
     function saveCurrentToFamily() {
       if (!currentData) return;
       const nameInput = document.getElementById("personName").value.trim();
       const name = nameInput || `${currentData.dayObj.name} (${formatDisplayDate(currentData.dateStr)})`;
       const list = loadFamily();
-      list.unshift({
-        id: Date.now(),
+      const entry = {
+        id: editingFamilyId || Date.now(),
         name,
         dateStr: currentData.dateStr,
         timeStr: currentData.timeStr,
+        unknownTime: !!currentData.unknownTime,
+        tzOffset: currentData.tzOffset,
         cityVal: currentData.cityVal,
         customCityName: currentData.cityName,
         rahuChoice: currentData.rahuChoice,
@@ -3082,26 +3285,39 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         janakaRem: currentData.janakaRem,
         nakshatraName: currentData.nak.name,
         nakshatraGana: currentData.nak.gana
-      });
+      };
+      const existIdx = editingFamilyId ? list.findIndex(x => x.id === editingFamilyId) : -1;
+      if (existIdx >= 0) list[existIdx] = entry;
+      else list.unshift(entry);
       saveFamily(list);
+      if(typeof toastV6==="function")
+        toastV6(existIdx>=0?"✅ မိသားစုဝင် အချက်အလက် ပြင်ဆင်ပြီးပါပြီ":"✅ မိသားစုစာရင်းထဲ သိမ်းပြီးပါပြီ");
+      setEditingFamily(null);
       renderFamily();
     }
 
     function loadFamilyEntry(id) {
       const item = loadFamily().find(x => x.id === id);
       if (!item) return;
+      setEditingFamily(item.id);
       document.getElementById("personName").value = item.name;
       setBirthDateStr(item.dateStr);
       document.getElementById("birthTime").value = item.timeStr || "09:30";
-      document.getElementById("birthCity").value = item.cityVal || "96.08|မန္တလေးတိုင်းဒေသကြီး";
-      if (!document.getElementById("birthCity").value) {
-        document.getElementById("birthCity").selectedIndex = 0;
-      }
+      document.getElementById("unknownTime").checked = !!item.unknownTime;
+      toggleUnknownTime();
+      const tzEl=document.getElementById("birthTz");
+      const tzVal=String(item.tzOffset!==undefined&&item.tzOffset!==null?item.tzOffset:6.5);
+      if(Array.prototype.some.call(tzEl.options,o=>o.value===tzVal))tzEl.value=tzVal;
+      const cityEl=document.getElementById("birthCity");
+      // v4 saved cityVal (e.g. "96.08|မန္တလေးတိုင်းဒေသကြီး") is not a current
+      // option — fall back to Mandalay instead of leaving the select blank.
+      cityEl.value = (item.cityVal&&Array.prototype.some.call(cityEl.options,o=>o.value===item.cityVal))
+        ? item.cityVal : "21.9588|96.0891|မန္တလေး";
       document.getElementById("customCity").value = item.customCityName || ((item.cityVal || "").split("|")[2] || (item.cityVal || "").split("|")[1] || "");
       document.getElementById("customCity").dataset.auto = item.cityVal==="custom" ? "0" : "1";
       document.getElementById("rahuChoice").value = item.rahuChoice || "auto";
-      if(item.lat!==undefined)document.getElementById("birthLat").value=item.lat;
-      if(item.lon!==undefined)document.getElementById("birthLon").value=item.lon;
+      if(item.lat!==undefined)document.getElementById("birthLat").value=String(item.lat);
+      if(item.lon!==undefined)document.getElementById("birthLon").value=String(item.lon);
       document.getElementById("customCityPanel").classList.toggle("show", item.cityVal==="custom");
       calculateAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3110,6 +3326,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
     function deleteFamilyEntry(id) {
       const list = loadFamily().filter(x => x.id !== id);
       saveFamily(list);
+      if(editingFamilyId===id)setEditingFamily(null);
       renderFamily();
     }
 
@@ -3125,7 +3342,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         let nakName = item.nakshatraName;
         let nakGana = item.nakshatraGana;
         if (!nakName || !nakGana) {
-          const fallback = computeChart(item.dateStr, item.timeStr || "09:30", item.cityVal || "96.08|မန္တလေးတိုင်းဒေသကြီး", item.rahuChoice || "auto", item.customCityName || "", item.lat ?? null, item.lon ?? null);
+          const fallback = computeChart(item.dateStr, item.timeStr || "09:30", item.cityVal || "21.9588|96.0891|မန္တလေး", item.rahuChoice || "auto", item.customCityName || "", item.lat ?? null, item.lon ?? null, item.tzOffset ?? 6.5, !!item.unknownTime);
           nakName = fallback.nak.name;
           nakGana = fallback.nak.gana;
         }
@@ -3144,6 +3361,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
             </div>
             <div class="family-actions">
               <button class="btn btn-sm btn-ghost" type="button" onclick="loadFamilyEntry(${item.id})">ပြန်ဖွင့်ကြည့်မည်</button>
+              <button class="btn btn-sm btn-ghost" type="button" onclick="loadFamilyEntry(${item.id})">✏️ ပြင်ရန်</button>
             </div>
           </div>
         `;
@@ -3239,6 +3457,51 @@ return {chart,sunriseApprox,lahiriAyanamsa};
         document.getElementById("eventYear").value=t.getFullYear();
         checkEventDay();
       }
+      const cra=document.getElementById("coupleARahu");
+      if(cra&&bp&&bp.iso&&new Date(bp.y,bp.m-1,bp.d).getDay()===3)
+        cra.value=(currentData.dayObj.num===8)?"rahu":"wed";
+      renderMonthlyCal();
+    }
+    function shiftCalMonth(delta){
+      calViewDate=new Date(calViewDate.getFullYear(),calViewDate.getMonth()+delta,1);
+      renderMonthlyCal();
+    }
+    function renderMonthlyCal(){
+      const grid=document.getElementById("monthlyCalGrid"),lbl=document.getElementById("calMonthLabel");
+      if(!grid||!lbl||!currentData)return;
+      const y=calViewDate.getFullYear(),m=calViewDate.getMonth();
+      const mmNames=["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"];
+      lbl.textContent=`${mmNames[m]} ${toMmDigits(y)} — ${currentData.dayObj.name} မွေးနံအတွက်`;
+      const heads=["နွေ","လာ","ဂါ","ဟူး","တေး","ကြာ","နေ"];
+      let html=heads.map(h=>`<div class="cal-head">${h}</div>`).join("");
+      const firstDow=new Date(y,m,1).getDay();
+      for(let i=0;i<firstDow;i++)html+=`<div class="cal-day empty"></div>`;
+      const daysInMonth=new Date(y,m+1,0).getDate();
+      const now=new Date();
+      for(let d=1;d<=daysInMonth;d++){
+        const r=v6DayScore(currentData.dayObj.num,y,m+1,d);
+        const cls=r.ad.yatyaza&&!r.ad.pyathada?"good":r.ad.pyathada===1?"bad":r.ad.pyathada===2?"warn":"";
+        const isToday=now.getFullYear()===y&&now.getMonth()===m&&now.getDate()===d;
+        const moon=r.md.moonPhase===1?"🌕":r.md.moonPhase===3?"🌑":"";
+        const tag=r.ad.yatyaza?"ရာဇာ":r.ad.pyathada===1?"ပြဿ":r.ad.pyathada===2?"မွန်း":"";
+        html+=`<div class="cal-day ${cls}${isToday?" today":""}"><b>${toMmDigits(d)}${moon}</b>${tag?`<small>${tag}</small>`:""}</div>`;
+      }
+      grid.innerHTML=html;
+    }
+    function renderFiveYearForecast(c){
+      const tbl=document.getElementById("fiveYearTable");
+      if(!tbl||!c)return;
+      const startYr=new Date().getFullYear();
+      const startCycleIdx=THET_CYCLE.indexOf(c.dayObj.num);
+      let html="<thead><tr><th>ခုနှစ်</th><th>ဝင်ဆဲအသက်</th><th>သက်ရောက်</th><th>ဇနကကိန်း</th></tr></thead><tbody>";
+      for(let i=0;i<5;i++){
+        const age=c.enteringAge+i;
+        const tRem=(age-1)%8;
+        const tPlanet=THET_CYCLE[(startCycleIdx+tRem)%8];
+        const jStage=JANAKA_STAGES[age%7];
+        html+=`<tr${i===0?' class="current"':""}><td>${toMmDigits(startYr+i)}</td><td>${toMmDigits(age)} နှစ်</td><td>${THET_NAMES[tPlanet]}ဂြိုဟ်</td><td>${jStage.title}</td></tr>`;
+      }
+      tbl.innerHTML=html+"</tbody>";
     }
     function checkEventDay(){
       const box=document.getElementById("eventBox"); if(!box||!currentData)return;
@@ -3267,7 +3530,8 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       const box=document.getElementById("coupleBox"); if(!box)return;
       const a=parseV6Date("coupleA"), b=parseV6Date("coupleB");
       if(!a||!b){box.innerHTML="⚠️ နှစ်ယောက်လုံးရဲ့ မွေးသက္ကရာဇ်ကို ရက် / လ / ခုနှစ် အစဉ်လိုက် မှန်အောင် ထည့်ပါ — ဥပမာ 24/03/2000။";return;}
-      const da=DAYS[a.dt.getDay()], db=DAYS[b.dt.getDay()];
+      const da=(a.dt.getDay()===3&&document.getElementById("coupleARahu").value==="rahu")?RAHU_DAY:DAYS[a.dt.getDay()];
+      const db=(b.dt.getDay()===3&&document.getElementById("coupleBRahu").value==="rahu")?RAHU_DAY:DAYS[b.dt.getDay()];
       const rab=getRelation(da.num,db.num), rba=getRelation(db.num,da.num);
       let score=3; const notes=[];
       [rab,rba].forEach(r=>{
@@ -3292,13 +3556,14 @@ return {chart,sunriseApprox,lahiriAyanamsa};
     }
     function dismissWhatsNew(){
       document.getElementById("whatsNewBanner").hidden=true;
-      try{localStorage.setItem("mm_whatsnew_v6","1");}catch(e){}
+      try{localStorage.setItem("mm_whatsnew_v61","1");}catch(e){}
     }
-    (function(){try{if(localStorage.getItem("mm_whatsnew_v6")!=="1")document.getElementById("whatsNewBanner").hidden=false;}catch(e){document.getElementById("whatsNewBanner").hidden=false;}})();
+    (function(){try{if(localStorage.getItem("mm_whatsnew_v61")!=="1")document.getElementById("whatsNewBanner").hidden=false;}catch(e){document.getElementById("whatsNewBanner").hidden=false;}})();
 
     // Init
-    (function(){const t=new Date();const iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-      if(!document.getElementById('birthDay').value&&!document.getElementById('birthMonth').value&&!document.getElementById('birthYear').value)setBirthDateStr(iso);
+    (function(){const restored=restoreLastInput();
+      const t=new Date();const iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+      if(!restored&&!document.getElementById('birthDay').value&&!document.getElementById('birthMonth').value&&!document.getElementById('birthYear').value)setBirthDateStr(iso);
       setCheckDateStr(iso);
       if(localStorage.getItem('mm_large_text')==='1')document.body.classList.add('large-text');})();
     calculateAll();
@@ -3479,14 +3744,14 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       var name=nameEl?nameEl.value.trim():"";
       var rows=[];
       if(name)rows.push(["အမည်",name]);
-      rows.push(["မွေးရက်",(typeof formatDisplayDate==="function"?formatDisplayDate(c.dateStr):c.dateStr)+" · "+c.timeStr]);
+      rows.push(["မွေးရက်",(typeof formatDisplayDate==="function"?formatDisplayDate(c.dateStr):c.dateStr)+" · "+(c.unknownTime?"မွေးချိန် မသိ":c.timeStr)]);
       if(c.cityName)rows.push(["မွေးရာမြို့",c.cityName]);
       rows.push(["မြန်မာရက်",c.mmDateStr]);
       rows.push(["မွေးနံ / အဖွား",c.dayObj.name+" · "+c.phwarHouse+"ဖွား"]);
       rows.push(["မဟာဘုတ် အကြွင်း",mmDigitsV6(c.mahaboteRem)+" ကြွင်း"]);
       rows.push(["သက်ရောက်",((typeof THET_NAMES!=="undefined"&&THET_NAMES[c.thetPlanetNum])||"")+
         "ဂြိုဟ် ("+mmDigitsV6(c.enteringAge)+" နှစ်ဝင်)"]);
-      rows.push(["လဂ်",c.lagnaSign.name+(c.coordsUsedDefault?" (ခန့်မှန်း)":"")]);
+      rows.push(["လဂ်",c.unknownTime?"မွေးချိန် မသိ၍ မတွက်ပါ":c.lagnaSign.name+(c.coordsUsedDefault?" (ခန့်မှန်း)":"")]);
       rows.push(["စန်းနက္ခတ်",c.nak.name+" ပါဒ် "+mmDigitsV6(c.pada)+" ("+c.nak.gana+")"]);
       if(c.janakaStage&&c.janakaStage.title)rows.push(["ဇနကကိန်း",c.janakaStage.title]);
       cardBody.innerHTML=rows.map(function(r){
@@ -3495,7 +3760,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
       }).join("");
       summaryTextV6="💌 မွေးနေ့ အကျဉ်းချုပ်\n"+
         rows.map(function(r){return r[0]+" — "+r[1];}).join("\n")+
-        "\n— TIP LAB mm · မြန်မာ့ဗေဒင် တွက်ချက်စက် (Version 6)";
+        "\n— TIP LAB mm · မြန်မာ့ဗေဒင် တွက်ချက်စက် (Version 6.1)";
     }
     function copySummaryCardV6(){
       refreshAgeSummaryV6();
